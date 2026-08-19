@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HARSH KAPTE :: PHYSICAL_LAYER_ENGINEER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@400;500;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0c;
+    --bg-raised:#111114;
+    --grid-line: rgba(0,245,212,0.08);
+    --cyan:#00f5d4;
+    --magenta:#f72585;
+    --amber:#ffb703;
+    --green:#39ff14;
+    --fg:#e8e8ea;
+    --fg-dim:#8a8a92;
+    --border:#2a2a30;
+    --mono: 'JetBrains Mono', 'Space Mono', monospace;
+    --smono: 'Space Mono', monospace;
+    --display: 'Syne', sans-serif;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 100% 44px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 44px 100%,
+      var(--bg);
+    color:var(--fg);
+    font-family:var(--mono);
+    font-size:15px;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  a{color:inherit;}
+
+  ::selection{background:var(--cyan); color:#000;}
+
+  /* ---------- utility bits ---------- */
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+  .coord{
+    position:absolute; font-size:10px; letter-spacing:0.08em; color:var(--fg-dim);
+    font-family:var(--smono); opacity:0.6; pointer-events:none;
+  }
+  .eyebrow{
+    font-family:var(--smono); font-size:11px; letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--cyan); display:flex; align-items:center; gap:10px; margin-bottom:14px;
+  }
+  .eyebrow::before{content:''; width:18px; height:1px; background:var(--cyan); display:inline-block;}
+  .badge{
+    display:inline-flex; align-items:center; gap:6px; font-family:var(--smono); font-size:10.5px;
+    letter-spacing:0.08em; padding:4px 9px; border:1px solid var(--border); border-radius:2px; color:var(--fg-dim);
+    text-transform:uppercase;
+  }
+  .badge .dot{width:6px; height:6px; border-radius:50%; background:var(--green); box-shadow:0 0 8px var(--green);}
+  .btn-caret{width:9px; height:9px; border-radius:50%; display:inline-block;}
+
+  h1,h2,h3{font-family:var(--display); letter-spacing:-0.01em;}
+
+  /* ---------- top marquee ---------- */
+  .marquee{
+    border-bottom:1px solid var(--border);
+    background:var(--bg-raised);
+    overflow:hidden; white-space:nowrap; position:relative; z-index:20;
+  }
+  .marquee-track{
+    display:inline-flex; gap:0; animation: scroll-left 32s linear infinite;
+  }
+  .marquee-track span{
+    font-family:var(--smono); font-size:12px; letter-spacing:0.14em; color:var(--fg-dim);
+    padding:9px 26px; text-transform:uppercase; border-right:1px solid var(--border);
+  }
+  .marquee-track span em{color:var(--amber); font-style:normal;}
+  @keyframes scroll-left{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ---------- nav ---------- */
+  header.topnav{
+    position:sticky; top:0; z-index:30; background:rgba(10,10,12,0.86); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .topnav-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 28px;}
+  .logo{font-family:var(--display); font-weight:800; font-size:16px; letter-spacing:0.02em;}
+  .logo span{color:var(--cyan);}
+  nav.links{display:flex; gap:22px; font-family:var(--smono); font-size:11.5px; letter-spacing:0.12em; text-transform:uppercase;}
+  nav.links a{color:var(--fg-dim); text-decoration:none; position:relative; transition:color .2s;}
+  nav.links a:hover{color:var(--cyan);}
+  nav.links a:focus-visible, a:focus-visible, button:focus-visible{outline:2px solid var(--cyan); outline-offset:3px;}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative; padding:70px 0 60px; border-bottom:1px solid var(--border); overflow:hidden;}
+  .hero-grid{display:grid; grid-template-columns:1.15fr 0.85fr; gap:40px; align-items:start;}
+  @media (max-width:880px){ .hero-grid{grid-template-columns:1fr;} }
+
+  .glitch-name{
+    font-family:var(--display); font-weight:800; font-size:clamp(40px, 7vw, 78px);
+    line-height:0.96; letter-spacing:-0.02em; text-transform:uppercase; position:relative;
+    color:var(--fg);
+  }
+  .glitch-name .g{position:relative; display:inline-block;}
+  .glitch-name .g::before, .glitch-name .g::after{
+    content:attr(data-text); position:absolute; left:0; top:0; width:100%; overflow:hidden;
+    background:var(--bg); clip-path:inset(0 0 0 0);
+  }
+  .glitch-name .g::before{color:var(--magenta); animation:glitch-a 4.2s infinite steps(1);}
+  .glitch-name .g::after{color:var(--cyan); animation:glitch-b 4.2s infinite steps(1);}
+  @keyframes glitch-a{
+    0%,88%,100%{clip-path:inset(0 0 100% 0); transform:translate(0,0);}
+    89%{clip-path:inset(10% 0 60% 0); transform:translate(-3px,1px);}
+    91%{clip-path:inset(60% 0 5% 0); transform:translate(3px,-1px);}
+    93%{clip-path:inset(30% 0 40% 0); transform:translate(-2px,0);}
+    95%{clip-path:inset(0 0 100% 0); transform:translate(0,0);}
+  }
+  @keyframes glitch-b{
+    0%,84%,100%{clip-path:inset(0 0 100% 0); transform:translate(0,0);}
+    85%{clip-path:inset(55% 0 10% 0); transform:translate(3px,0);}
+    87%{clip-path:inset(15% 0 50% 0); transform:translate(-3px,1px);}
+    90%{clip-path:inset(0 0 100% 0); transform:translate(0,0);}
+  }
+
+  .tagline{
+    margin-top:18px; font-family:var(--smono); font-size:14.5px; color:var(--fg-dim);
+    letter-spacing:0.02em; max-width:52ch; border-left:2px solid var(--amber); padding-left:14px;
+  }
+  .tagline strong{color:var(--fg); font-weight:700;}
+
+  .contact-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px;}
+  .contact-chip{
+    display:flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid var(--border);
+    background:var(--bg-raised); text-decoration:none; font-family:var(--smono); font-size:12px; color:var(--fg);
+    transition:border-color .2s, transform .15s, box-shadow .2s;
+  }
+  .contact-chip:hover{border-color:var(--cyan); box-shadow:0 0 14px rgba(0,245,212,0.18); transform:translateY(-1px);}
+  .contact-chip .k{color:var(--fg-dim); text-transform:uppercase; font-size:10px; letter-spacing:0.1em;}
+
+  /* terminal panel */
+  .terminal{
+    background:var(--bg-raised); border:1px solid var(--border); border-radius:4px; overflow:hidden;
+    box-shadow:0 0 0 1px rgba(0,245,212,0.04), 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .terminal-bar{
+    display:flex; align-items:center; justify-content:space-between; padding:9px 12px;
+    background:#141417; border-bottom:1px solid var(--border);
+  }
+  .terminal-bar .dots{display:flex; gap:6px;}
+  .terminal-bar .dots i{width:10px; height:10px; border-radius:50%; display:block;}
+  .terminal-bar .dots i:nth-child(1){background:#f72585;}
+  .terminal-bar .dots i:nth-child(2){background:#ffb703;}
+  .terminal-bar .dots i:nth-child(3){background:#39ff14;}
+  .terminal-bar .label{font-family:var(--smono); font-size:10.5px; letter-spacing:0.12em; color:var(--fg-dim); text-transform:uppercase;}
+  .terminal-body{padding:16px 16px 18px; font-family:var(--smono); font-size:12.5px; line-height:1.9;}
+  .terminal-body .row{display:flex; justify-content:space-between; border-bottom:1px dashed var(--border); padding:6px 0;}
+  .terminal-body .row:last-child{border-bottom:none;}
+  .terminal-body .k{color:var(--fg-dim); text-transform:uppercase; letter-spacing:0.08em;}
+  .terminal-body .v{color:var(--green);}
+  .terminal-body .v.amber{color:var(--amber);}
+  .terminal-body .v.cyan{color:var(--cyan);}
+  .blink{animation:blink 1.1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  .stat-strip{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); margin-top:1px;}
+  .stat-cell{background:var(--bg-raised); padding:14px 12px; text-align:center;}
+  .stat-cell .num{font-family:var(--display); font-weight:800; font-size:26px; color:var(--cyan);}
+  .stat-cell .lbl{font-family:var(--smono); font-size:9.5px; color:var(--fg-dim); text-transform:uppercase; letter-spacing:0.1em; margin-top:2px;}
+
+  /* ---------- section shell ---------- */
+  section{padding:64px 0; border-bottom:1px solid var(--border); position:relative;}
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:34px; flex-wrap:wrap; gap:10px;}
+  .sec-title{font-size:clamp(26px,4vw,36px); font-weight:800; text-transform:uppercase;}
+  .sec-title .idx{color:var(--fg-dim); font-family:var(--smono); font-weight:400; font-size:14px; margin-right:10px;}
+
+  /* ---------- skill matrix ---------- */
+  .matrix{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); border:1px solid var(--border);}
+  @media (max-width:900px){ .matrix{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .matrix{grid-template-columns:1fr;} }
+  .matrix-cell{background:var(--bg-raised); padding:20px 18px;}
+  .matrix-cell h3{
+    font-family:var(--smono); font-size:11.5px; text-transform:uppercase; letter-spacing:0.1em;
+    color:var(--amber); margin-bottom:14px; display:flex; align-items:center; gap:8px;
+  }
+  .matrix-cell h3::before{content:'>'; color:var(--magenta);}
+  .chip-list{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-family:var(--smono); font-size:11.5px; padding:6px 10px; border:1px solid var(--border);
+    color:var(--fg); background:var(--bg); transition:all .18s; cursor:default;
+  }
+  .chip:hover{border-color:var(--cyan); color:var(--cyan); box-shadow:0 0 10px rgba(0,245,212,0.25); transform:translateY(-1px);}
+
+  /* ---------- projects ---------- */
+  .proj-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  @media (max-width:980px){ .proj-grid{grid-template-columns:1fr;} }
+  .proj-card{
+    background:var(--bg-raised); border:1px solid var(--border); border-radius:4px; overflow:hidden;
+    display:flex; flex-direction:column; transition:border-color .2s, transform .2s, box-shadow .2s;
+  }
+  .proj-card:hover{border-color:var(--cyan); transform:translateY(-3px); box-shadow:0 12px 30px rgba(0,245,212,0.08);}
+  .proj-bar{display:flex; align-items:center; justify-content:space-between; padding:9px 12px; background:#141417; border-bottom:1px solid var(--border);}
+  .proj-bar .dots{display:flex; gap:6px;}
+  .proj-bar .dots i{width:9px; height:9px; border-radius:50%; background:#33333a; display:block;}
+  .proj-bar .id{font-family:var(--smono); font-size:10px; color:var(--fg-dim); letter-spacing:0.08em;}
+  .proj-body{padding:18px; flex:1; display:flex; flex-direction:column; gap:12px;}
+  .proj-body h3{font-family:var(--display); font-weight:700; font-size:17.5px; line-height:1.25;}
+  .stack-row{display:flex; flex-wrap:wrap; gap:6px;}
+  .stack-tag{font-family:var(--smono); font-size:10px; letter-spacing:0.05em; padding:3px 8px; border:1px solid var(--border); color:var(--cyan); text-transform:uppercase;}
+  .proj-toggle{
+    display:flex; align-items:center; gap:8px; background:none; border:none; cursor:pointer;
+    font-family:var(--smono); font-size:10.5px; letter-spacing:0.1em; color:var(--fg-dim); text-transform:uppercase;
+    padding:0; margin-top:2px; align-self:flex-start;
+  }
+  .proj-toggle .sw{width:30px; height:16px; border:1px solid var(--border); border-radius:9px; position:relative; transition:border-color .2s;}
+  .proj-toggle .sw::after{content:''; position:absolute; top:2px; left:2px; width:10px; height:10px; border-radius:50%; background:var(--fg-dim); transition:all .2s;}
+  .proj-toggle.on .sw{border-color:var(--green);}
+  .proj-toggle.on .sw::after{left:16px; background:var(--green); box-shadow:0 0 8px var(--green);}
+  .proj-details{
+    list-style:none; display:flex; flex-direction:column; gap:8px; font-size:12.5px; color:var(--fg-dim);
+    max-height:0; overflow:hidden; transition:max-height .3s ease;
+  }
+  .proj-details.open{max-height:400px;}
+  .proj-details li{padding-left:14px; position:relative; line-height:1.55;}
+  .proj-details li::before{content:'▸'; position:absolute; left:0; color:var(--magenta);}
+
+  /* ---------- experience feed ---------- */
+  .feed{display:flex; flex-direction:column; border-left:2px solid var(--border); margin-left:8px;}
+  .feed-item{position:relative; padding:0 0 30px 26px;}
+  .feed-item:last-child{padding-bottom:0;}
+  .feed-item::before{
+    content:''; position:absolute; left:-7px; top:2px; width:12px; height:12px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--cyan); box-shadow:0 0 10px rgba(0,245,212,0.5);
+  }
+  .feed-item .logline{font-family:var(--smono); font-size:10.5px; color:var(--green); letter-spacing:0.06em; margin-bottom:6px;}
+  .feed-item h3{font-family:var(--display); font-weight:700; font-size:18px; margin-bottom:3px;}
+  .feed-item .meta{font-family:var(--smono); font-size:11.5px; color:var(--amber); margin-bottom:10px;}
+  .feed-item p{color:var(--fg-dim); font-size:13.5px; max-width:68ch; line-height:1.7;}
+
+  /* ---------- education / diagnostics ---------- */
+  .diag{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); border:1px solid var(--border);}
+  @media (max-width:800px){ .diag{grid-template-columns:1fr;} }
+  .diag-cell{background:var(--bg-raised); padding:26px;}
+  .diag-cell h3{font-family:var(--smono); font-size:11px; letter-spacing:0.12em; color:var(--cyan); text-transform:uppercase; margin-bottom:14px;}
+  .diag-cell .school{font-family:var(--display); font-weight:700; font-size:20px; margin-bottom:6px;}
+  .diag-cell .deg{color:var(--fg-dim); font-size:13px; margin-bottom:4px;}
+  .diag-cell .yrs{font-family:var(--smono); font-size:11px; color:var(--amber);}
+  .domain-bars{display:flex; flex-direction:column; gap:12px;}
+  .domain-bar .lbl{display:flex; justify-content:space-between; font-family:var(--smono); font-size:11px; margin-bottom:5px; color:var(--fg-dim); text-transform:uppercase;}
+  .domain-bar .track{height:6px; background:#1c1c20; border-radius:2px; overflow:hidden;}
+  .domain-bar .fill{height:100%; background:linear-gradient(90deg, var(--cyan), var(--magenta)); border-radius:2px; width:0; transition:width 1.1s cubic-bezier(.2,.8,.2,1);}
+
+  /* ---------- footer ---------- */
+  footer{padding:50px 0 34px; position:relative;}
+  .foot-grid{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px;}
+  .foot-left h2{font-family:var(--display); font-weight:800; font-size:clamp(28px,4vw,42px); text-transform:uppercase; line-height:1;}
+  .foot-left p{color:var(--fg-dim); font-size:13px; margin-top:10px; max-width:44ch;}
+  .foot-links{display:flex; flex-direction:column; gap:8px; align-items:flex-end;}
+  .foot-links a{font-family:var(--smono); font-size:12.5px; text-decoration:none; color:var(--fg); border-bottom:1px solid transparent; transition:border-color .2s, color .2s;}
+  .foot-links a:hover{color:var(--cyan); border-color:var(--cyan);}
+  .foot-bottom{margin-top:40px; padding-top:16px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-family:var(--smono); font-size:10.5px; color:var(--fg-dim); letter-spacing:0.06em;}
+
+  .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+</style>
+</head>
+<body>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<header class="topnav">
+  <div class="topnav-inner">
+    <div class="logo">HK<span>_</span>SYS</div>
+    <nav class="links">
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#logs">Logs</a>
+      <a href="#edu">Edu</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" style="border-left:none; padding-left:0;">
+    <span class="coord" style="top:14px; right:28px;">LAT 21.1458N / LON 79.0882E — NGP.IN</span>
+    <div class="hero-grid">
+      <div>
+        <span class="badge"><span class="dot"></span>SESSION_LIVE // UPTIME 03:27:41</span>
+        <h1 class="glitch-name" style="margin-top:18px;">
+          <span class="g" data-text="HARSH">HARSH</span><br>
+          <span class="g" data-text="KAPTE">KAPTE</span>
+        </h1>
+        <p class="tagline"><strong>Electronics &amp; Telecommunication Engineer</strong> — Physical Layer &amp; Embedded Hardware Specialist. Building at the boundary between silicon and signal.</p>
+
+        <div class="contact-row">
+          <a class="contact-chip" href="mailto:harshkapte1404@gmail.com"><span class="k">MAIL</span> harshkapte1404@gmail.com</a>
+          <a class="contact-chip" href="tel:+917559456368"><span class="k">TEL</span> +91 7559456368</a>
+          <a class="contact-chip" href="https://linkedin.com/in/harshkapte" target="_blank" rel="noopener"><span class="k">NET</span> /in/harshkapte</a>
+          <span class="contact-chip"><span class="k">LOC</span> Nagpur, India</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="terminal">
+          <div class="terminal-bar">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="label">sys_diagnostics.log</span>
+          </div>
+          <div class="terminal-body">
+            <div class="row"><span class="k">Status</span><span class="v">DEPLOYED<span class="blink">_</span></span></div>
+            <div class="row"><span class="k">Bandwidth</span><span class="v cyan">UNRESTRICTED</span></div>
+            <div class="row"><span class="k">System_DSP</span><span class="v">ACTIVE</span></div>
+            <div class="row"><span class="k">Signal Chain</span><span class="v amber">RF &rarr; ADC &rarr; DSP &rarr; UI</span></div>
+            <div class="row"><span class="k">Clearance</span><span class="v cyan">PHY_LAYER / L1</span></div>
+          </div>
+          <div class="stat-strip">
+            <div class="stat-cell"><div class="num" data-count="3">0</div><div class="lbl">Deployed builds</div></div>
+            <div class="stat-cell"><div class="num" data-count="8">0</div><div class="lbl">Core protocols</div></div>
+            <div class="stat-cell"><div class="num" data-count="2027">0</div><div class="lbl">Grad cycle</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="idx">01</span>Live Skill Matrix</h2>
+      <span class="badge"><span class="dot" style="background:var(--cyan); box-shadow:0 0 8px var(--cyan);"></span>4 SUBSYSTEMS ONLINE</span>
+    </div>
+    <div class="matrix">
+      <div class="matrix-cell">
+        <h3>Programming &amp; Scripting</h3>
+        <div class="chip-list">
+          <span class="chip">Python</span><span class="chip">C++</span><span class="chip">C</span>
+          <span class="chip">Embedded C</span><span class="chip">SQL</span><span class="chip">MATLAB Scripting</span>
+        </div>
+      </div>
+      <div class="matrix-cell">
+        <h3>Hardware &amp; Architecture</h3>
+        <div class="chip-list">
+          <span class="chip">ESP32</span><span class="chip">STM32</span><span class="chip">Arduino</span>
+          <span class="chip">Digital Dataflow Mgmt</span>
+        </div>
+      </div>
+      <div class="matrix-cell">
+        <h3>Wireless &amp; Simulation</h3>
+        <div class="chip-list">
+          <span class="chip">Simulia CST Studio</span><span class="chip">MATLAB</span><span class="chip">5G/6G PHY Modeling</span>
+        </div>
+      </div>
+      <div class="matrix-cell">
+        <h3>Systems &amp; Networking</h3>
+        <div class="chip-list">
+          <span class="chip">Linux</span><span class="chip">Networking &amp; Protocols</span><span class="chip">DNS Config</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="idx">02</span>Projects Vault</h2>
+      <span class="badge"><span class="dot"></span>3 UNITS INDEXED</span>
+    </div>
+    <div class="proj-grid">
+
+      <article class="proj-card">
+        <div class="proj-bar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span class="id">UNIT_01 // HID-MOUSE</span>
+        </div>
+        <div class="proj-body">
+          <h3>High-Speed USB HID Mouse Controller</h3>
+          <div class="stack-row">
+            <span class="stack-tag">ESP32-S2/S3</span><span class="stack-tag">Embedded C</span><span class="stack-tag">Cap Sensing</span>
+          </div>
+          <button class="proj-toggle" data-target="d1"><span class="sw"></span>Expand diagnostics</button>
+          <ul class="proj-details" id="d1">
+            <li>Custom USB controller driving a 3x3 capacitive touch sensor matrix.</li>
+            <li>Standard USB HID descriptors for cross-platform plug-and-play.</li>
+            <li>Custom software debouncing DSP algorithm to eliminate sensor noise.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="proj-card">
+        <div class="proj-bar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span class="id">UNIT_02 // IR-TAP</span>
+        </div>
+        <div class="proj-body">
+          <h3>Assistive Communication Device — IR-to-Tap Code Gateway</h3>
+          <div class="stack-row">
+            <span class="stack-tag">ESP32</span><span class="stack-tag">Embedded C</span><span class="stack-tag">IoT</span>
+          </div>
+          <button class="proj-toggle" data-target="d2"><span class="sw"></span>Expand diagnostics</button>
+          <ul class="proj-details" id="d2">
+            <li>Wearable wireless device tracking micro-variations in IR reflection voltage.</li>
+            <li>Timing-based digital signal decoding converts physical pulses into text.</li>
+            <li>Local Wi-Fi telemetry streaming to a remote interface in real time.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="proj-card">
+        <div class="proj-bar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span class="id">UNIT_03 // DNS-GW</span>
+        </div>
+        <div class="proj-body">
+          <h3>Network-Wide DNS Gateway</h3>
+          <div class="stack-row">
+            <span class="stack-tag">Raspberry Pi</span><span class="stack-tag">Linux</span><span class="stack-tag">Pi-hole</span>
+          </div>
+          <button class="proj-toggle" data-target="d3"><span class="sw"></span>Expand diagnostics</button>
+          <ul class="proj-details" id="d3">
+            <li>Hardware-level DNS routing across the local network.</li>
+            <li>Upstream query optimization for lower resolution latency.</li>
+            <li>Localized network traffic filtering at the gateway layer.</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="logs" class="wrap">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="idx">03</span>Experience &amp; Research Logs</h2>
+      <span class="badge"><span class="dot"></span>2 ENTRIES</span>
+    </div>
+    <div class="feed">
+      <div class="feed-item">
+        <div class="logline">[LOG] 2024-06 // ENTRY_01</div>
+        <h3>Summer Research Intern</h3>
+        <div class="meta">5G Lab, VNIT Nagpur</div>
+        <p>Low-latency physical layer transmission analysis and cellular hardware validation experiments using high-frequency RF test gear.</p>
+      </div>
+      <div class="feed-item">
+        <div class="logline">[LOG] 2025-03 // ENTRY_02</div>
+        <h3>Workshop Participant — RIS for 6G</h3>
+        <div class="meta">VNIT Nagpur / MeitY</div>
+        <p>6-day deep dive into THz processing, next-gen physical layer security, and simulation of access and channel estimation techniques in Python/MATLAB.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="edu" class="wrap" style="border-bottom:none;">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="idx">04</span>Education &amp; Diagnostics</h2>
+      <span class="badge"><span class="dot"></span>2023 &rarr; 2027</span>
+    </div>
+    <div class="diag">
+      <div class="diag-cell">
+        <h3>Institution Record</h3>
+        <div class="school">Yeshwantrao Chavan College of Engineering</div>
+        <div class="deg">B.E. in Electronics and Telecommunication Engineering</div>
+        <div class="deg" style="color:var(--fg-dim); font-size:12px;">Nagpur, India</div>
+        <div class="yrs" style="margin-top:8px;">CYCLE: 2023 — 2027</div>
+      </div>
+      <div class="diag-cell">
+        <h3>Core Domain Load</h3>
+        <div class="domain-bars" id="domainBars">
+          <div class="domain-bar"><div class="lbl"><span>DSP</span><span>92%</span></div><div class="track"><div class="fill" data-width="92"></div></div></div>
+          <div class="domain-bar"><div class="lbl"><span>Signals &amp; Systems</span><span>88%</span></div><div class="track"><div class="fill" data-width="88"></div></div></div>
+          <div class="domain-bar"><div class="lbl"><span>Wireless Communications</span><span>90%</span></div><div class="track"><div class="fill" data-width="90"></div></div></div>
+          <div class="domain-bar"><div class="lbl"><span>Circuits &amp; Systems</span><span>85%</span></div><div class="track"><div class="fill" data-width="85"></div></div></div>
+          <div class="domain-bar"><div class="lbl"><span>Software Programming</span><span>87%</span></div><div class="track"><div class="fill" data-width="87"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact" class="wrap">
+  <div class="foot-grid">
+    <div class="foot-left">
+      <h2>Let's build<br>something.</h2>
+      <p>Open to physical layer, embedded systems, and hardware-software interface work. Reach the terminal below.</p>
+    </div>
+    <div class="foot-links">
+      <a href="mailto:harshkapte1404@gmail.com">harshkapte1404@gmail.com</a>
+      <a href="tel:+917559456368">+91 7559456368</a>
+      <a href="https://linkedin.com/in/harshkapte" target="_blank" rel="noopener">linkedin.com/in/harshkapte</a>
+      <span style="color:var(--fg-dim); font-size:12px;">Nagpur, India</span>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>&copy; 2026 HARSH_KAPTE_SYS. ALL SIGNALS RESERVED.</span>
+    <span>BUILD: PHY-L1-REV.4 // COMPILED_ON NGP-NODE</span>
+  </div>
+</footer>
+
+<script>
+  // marquee content — duplicated for seamless loop
+  (function(){
+    const items = ["EMBEDDED SYSTEMS", "<em>5G/6G PHY MODELING</em>", "ESP32", "STM32", "CAPACITIVE SENSING",
+      "<em>DSP</em>", "LINUX", "PYTHON", "C++", "<em>SIGNAL PROCESSING</em>", "RF TEST GEAR", "PI-HOLE"];
+    const track = document.getElementById('marqueeTrack');
+    const html = items.map(i => `<span>${i}</span>`).join('');
+    track.innerHTML = html + html;
+  })();
+
+  // project toggle switches
+  document.querySelectorAll('.proj-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      const nowOpen = !target.classList.contains('open');
+      target.classList.toggle('open', nowOpen);
+      btn.classList.toggle('on', nowOpen);
+      btn.lastChild.textContent = nowOpen ? ' Collapse diagnostics' : ' Expand diagnostics';
+    });
+  });
+
+  // animated counters + domain bars on scroll into view
+  const countEls = document.querySelectorAll('[data-count]');
+  const barEls = document.querySelectorAll('.fill');
+
+  function animateCount(el){
+    const target = parseInt(el.dataset.count, 10);
+    const dur = 900;
+    const start = performance.now();
+    function step(now){
+      const p = Math.min((now - start) / dur, 1);
+      el.textContent = Math.floor(p * target);
+      if(p < 1) requestAnimationFrame(step);
+      else el.textContent = target;
+    }
+    requestAnimationFrame(step);
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(!entry.isIntersecting) return;
+      if(entry.target.hasAttribute('data-count')){
+        animateCount(entry.target);
+      } else if(entry.target.classList.contains('fill')){
+        entry.target.style.width = entry.target.dataset.width + '%';
+      }
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.4 });
+
+  countEls.forEach(el => io.observe(el));
+  barEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
