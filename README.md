@@ -2,7 +2,7 @@
 
 A single-page developer portfolio built around a cyber-industrial, hardware-telemetry aesthetic — dense grid lines, glitching headers, and terminal-style UI panels standing in for the usual card-and-hero template. No build step, no dependencies — just HTML, CSS, and vanilla JS.
 
-**[Live Demo →](#)** *(add your deployed link here)*
+**[Live Demo →](#)** *(https://harshkapte.github.io/Portfolio/)*
 
 ---
 
